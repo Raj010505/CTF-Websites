@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://register.chakravyuha.csesa.live/sitemap.xml
+
+

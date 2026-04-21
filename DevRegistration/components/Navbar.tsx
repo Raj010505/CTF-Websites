@@ -1,0 +1,86 @@
+"use client";
+
+import { useState, useEffect } from "react";
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const links = [
+    { label: "Domains", href: "#domains" },
+    { label: "Register", href: "#register" },
+    { label: "Connect", href: "#footer" },
+  ];
+
+  return (
+    <nav className={`navbar${scrolled ? " scrolled" : ""}`} style={{ position: "relative" }}>
+      {/* Left: Logos */}
+      <div className="navbar-logos">
+        <img src="/images/CSESA_Logo.png" alt="CSESA" className="navbar-logo" />
+        <img src="/images/LTCE_Logo.png" alt="LTCE" className="navbar-logo" />
+        <img src="/images/PODS_Logo.png" alt="PODS" className="navbar-logo" />
+        <a href="https://www.appexe.software" target="_blank" rel="noopener noreferrer">
+          <img src="/images/Appexe.ico" alt="APPEXE" className="navbar-logo" style={{ borderRadius: '6px' }} />
+        </a>
+      </div>
+
+      {/* Center: Brand */}
+      <a href="#" className="navbar-brand">Chakravyuha 2.0</a>
+
+      {/* Nav links */}
+      <ul
+        className={`navbar-links${menuOpen ? " open" : ""}`}
+        style={menuOpen ? { position: "absolute", top: "100%", margin: 0 } : {}}
+      >
+        {links.map((l) => (
+          <li key={l.href} style={{ listStyle: "none" }}>
+            <a href={l.href} onClick={() => setMenuOpen(false)}>
+              {l.label}
+            </a>
+          </li>
+        ))}
+        {typeof window !== 'undefined' && window.innerWidth <= 700 && menuOpen && (
+          <li className="navbar-credit-mobile" style={{ listStyle: "none" }}>
+            <a
+              href="https://www.appexe.software"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="navbar-credit"
+              style={{ marginTop: 16, marginBottom: 0, display: 'flex', flexDirection: 'column', alignItems: 'flex-start' }}
+            >
+              <span className="credit-by">Designed by</span>
+              <span className="credit-name">APPEXE SOFTWARE</span>
+            </a>
+          </li>
+        )}
+      </ul>
+
+      {/* Right: APPEXE credit */}
+      <a
+        href="https://www.appexe.software"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="navbar-credit"
+      >
+        <span className="credit-by">Designed by</span>
+        <span className="credit-name">APPEXE SOFTWARE</span>
+      </a>
+
+      <button
+        className="navbar-toggle"
+        aria-label="Toggle menu"
+        onClick={() => setMenuOpen(!menuOpen)}
+      >
+        <span />
+        <span />
+        <span />
+      </button>
+    </nav>
+  );
+}
